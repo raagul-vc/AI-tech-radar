@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="1200" height="440" role="img" aria-label="AI Tech Radar — Automated AI Signal &amp; Intelligence Pipeline">
+  <defs>
+    <linearGradient id="rbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#040b10"/>
+      <stop offset="55%" stop-color="#071720"/>
+      <stop offset="100%" stop-color="#050e18"/>
+    </linearGradient>
+    <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#06b6d4" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#040b10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.0"/>
+    </linearGradient>
+    <linearGradient id="hudBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.8" fill="#1e3a4c" fill-opacity="0.65"/>
+    </pattern>
+    <filter id="rglow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .ring { fill: none; stroke: #134e4a; stroke-width: 1.2; stroke-opacity: 0.75; }
+      .ring-dash { fill: none; stroke: #0e7490; stroke-width: 1; stroke-dasharray: 4 6; stroke-opacity: 0.65; }
+      .axis { stroke: #134e4a; stroke-width: 1; stroke-opacity: 0.55; }
+      .blip { animation: ping 2.8s ease-in-out infinite; }
+      .blip2 { animation: ping 2.8s ease-in-out 0.9s infinite; }
+      .blip3 { animation: ping 2.8s ease-in-out 1.8s infinite; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .sans { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+      @keyframes ping { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="440" rx="18" fill="url(#rbg)"/>
+  <rect width="1200" height="440" rx="18" fill="url(#dotGrid)"/>
+  <rect x="1.5" y="1.5" width="1197" height="437" rx="17" fill="none" stroke="#164e63" stroke-width="1.5"/>
+
+  <!-- Left Radar Scope (Center: 260, 220) -->
+  <g>
+    <circle cx="260" cy="220" r="195" fill="url(#radarGlow)"/>
+    <circle cx="260" cy="220" r="176" class="ring" stroke-opacity="0.95"/>
+    <circle cx="260" cy="220" r="132" class="ring-dash"/>
+    <circle cx="260" cy="220" r="88" class="ring"/>
+    <circle cx="260" cy="220" r="44" class="ring-dash"/>
+
+    <!-- Crosshairs -->
+    <line x1="76" y1="220" x2="444" y2="220" class="axis"/>
+    <line x1="260" y1="36" x2="260" y2="404" class="axis"/>
+    <line x1="135" y1="95" x2="385" y2="345" class="axis" stroke-opacity="0.3"/>
+    <line x1="385" y1="95" x2="135" y2="345" class="axis" stroke-opacity="0.3"/>
+
+    <!-- Degree Labels -->
+    <text x="260" y="28" text-anchor="middle" fill="#2dd4bf" font-size="10" class="mono" opacity="0.75">000°</text>
+    <text x="454" y="224" text-anchor="start" fill="#2dd4bf" font-size="10" class="mono" opacity="0.75">090°</text>
+    <text x="260" y="420" text-anchor="middle" fill="#2dd4bf" font-size="10" class="mono" opacity="0.75">180°</text>
+    <text x="66" y="224" text-anchor="end" fill="#2dd4bf" font-size="10" class="mono" opacity="0.75">270°</text>
+
+    <!-- Rotating Radar Sweep Wedge -->
+    <g>
+      <path d="M 260 220 L 260 44 A 176 176 0 0 1 412 132 Z" fill="url(#sweepGrad)"/>
+      <line x1="260" y1="220" x2="260" y2="44" stroke="#34d399" stroke-width="2" filter="url(#rglow)"/>
+      <animateTransform attributeName="transform" type="rotate" from="0 260 220" to="360 260 220" dur="5.5s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Center Beacon -->
+    <circle cx="260" cy="220" r="6" fill="#34d399" filter="url(#rglow)"/>
+    <circle cx="260" cy="220" r="12" fill="none" stroke="#34d399" stroke-width="1.2" opacity="0.6"/>
+
+    <!-- Signal Blips -->
+    <g filter="url(#rglow)">
+      <circle cx="172" cy="136" r="5" fill="#34d399" class="blip"/>
+      <circle cx="172" cy="136" r="11" fill="none" stroke="#34d399" stroke-width="1" class="blip"/>
+      <text x="184" y="132" fill="#a7f3d0" font-size="10.5" font-weight="700" class="mono">arXiv</text>
+
+      <circle cx="352" cy="158" r="5" fill="#38bdf8" class="blip2"/>
+      <circle cx="352" cy="158" r="11" fill="none" stroke="#38bdf8" stroke-width="1" class="blip2"/>
+      <text x="364" y="154" fill="#bae6fd" font-size="10.5" font-weight="700" class="mono">GitHub</text>
+
+      <circle cx="332" cy="306" r="5" fill="#fbbf24" class="blip3"/>
+      <circle cx="332" cy="306" r="11" fill="none" stroke="#fbbf24" stroke-width="1" class="blip3"/>
+      <text x="344" y="310" fill="#fde68a" font-size="10.5" font-weight="700" class="mono">News</text>
+
+      <circle cx="154" cy="288" r="5" fill="#a78bfa" class="blip2"/>
+      <circle cx="154" cy="288" r="11" fill="none" stroke="#a78bfa" stroke-width="1" class="blip2"/>
+      <text x="166" y="292" fill="#ddd6fe" font-size="10.5" font-weight="700" class="mono">Gemini</text>
+    </g>
+  </g>
+
+  <!-- Right Intelligence HUD Panel -->
+  <g>
+    <rect x="505" y="42" width="648" height="356" rx="16" fill="#07131c" fill-opacity="0.92" stroke="url(#hudBorder)" stroke-width="1.6"/>
+    <rect x="515" y="52" width="628" height="336" rx="11" fill="none" stroke="#134e4a" stroke-width="1" stroke-opacity="0.7"/>
+
+    <!-- Top Status Row -->
+    <circle cx="538" cy="78" r="4.5" fill="#34d399" class="blip"/>
+    <text x="552" y="82" fill="#2dd4bf" font-size="11" font-weight="700" letter-spacing="2" class="mono">
+      RADAR // DAILY AI INTELLIGENCE
+    </text>
+    <text x="1122" y="82" text-anchor="end" fill="#64748b" font-size="10.5" class="mono">
+      08:00 &amp; 18:00 IST
+    </text>
+
+    <!-- Title & Tagline -->
+    <text x="536" y="140" fill="#f8fafc" font-size="48" font-weight="800" letter-spacing="-0.8" class="sans">
+      AI Tech <tspan fill="#34d399">Radar</tspan>
+    </text>
+    <text x="538" y="172" fill="#94a3b8" font-size="14.5" font-weight="500" class="sans">
+      Automated signal collector, trend ranker &amp; daily AI briefing engine
+    </text>
+
+    <!-- Divider -->
+    <line x1="536" y1="196" x2="1122" y2="196" stroke="#134e4a" stroke-width="1"/>
+
+    <!-- 4 Pipeline Stage Cards (2x2 Grid) -->
+    <!-- Card 1 -->
+    <rect x="536" y="216" width="282" height="68" rx="10" fill="#091b26" stroke="#164e63"/>
+    <text x="554" y="240" fill="#34d399" font-size="11" font-weight="700" letter-spacing="1.2" class="mono">01 // COLLECT</text>
+    <text x="554" y="264" fill="#e2e8f0" font-size="13" font-weight="600" class="sans">arXiv · AI News RSS · GitHub</text>
+
+    <!-- Card 2 -->
+    <rect x="838" y="216" width="284" height="68" rx="10" fill="#091b26" stroke="#164e63"/>
+    <text x="856" y="240" fill="#38bdf8" font-size="11" font-weight="700" letter-spacing="1.2" class="mono">02 // STORE &amp; RANK</text>
+    <text x="856" y="264" fill="#e2e8f0" font-size="13" font-weight="600" class="sans">PostgreSQL · scikit-learn</text>
+
+    <!-- Card 3 -->
+    <rect x="536" y="300" width="282" height="68" rx="10" fill="#091b26" stroke="#164e63"/>
+    <text x="554" y="324" fill="#a78bfa" font-size="11" font-weight="700" letter-spacing="1.2" class="mono">03 // SUMMARIZE</text>
+    <text x="554" y="348" fill="#e2e8f0" font-size="13" font-weight="600" class="sans">Gemini AI Digest Generator</text>
+
+    <!-- Card 4 -->
+    <rect x="838" y="300" width="284" height="68" rx="10" fill="#091b26" stroke="#164e63"/>
+    <text x="856" y="324" fill="#fbbf24" font-size="11" font-weight="700" letter-spacing="1.2" class="mono">04 // DELIVER</text>
+    <text x="856" y="348" fill="#e2e8f0" font-size="13" font-weight="600" class="sans">Telegram Bot · Streamlit UI</text>
+  </g>
+</svg>

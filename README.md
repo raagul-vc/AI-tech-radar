@@ -1,72 +1,27 @@
+<div align="center">
+  <img src="assets/radar-banner.svg" alt="AI Tech Radar — Automated AI Signal & Intelligence Pipeline" width="100%"/>
+</div>
+
 # AI Tech Radar
 
 **AI Tech Radar** is an automated intelligence pipeline that monitors the global AI ecosystem by collecting data from research papers, technology news, and GitHub repositories.
 
-The system analyzes this data to detect emerging trends and automatically generates daily AI intelligence briefings.
-
-The goal of this project is to demonstrate how a modern **data pipeline + analytics + AI summarization system** can be built using Python.
+The system analyzes this data to detect emerging trends, stores historical metrics, and automatically generates daily AI intelligence briefings via Gemini and Telegram alongside a Streamlit dashboard.
 
 ---
 
-# Overview
+## System Architecture
 
-AI Tech Radar continuously tracks:
-
-* Latest AI research papers
-* Important AI news articles
-* Trending AI GitHub repositories
-* Repository growth and popularity
-
-The system processes these signals to produce a **daily intelligence report** that highlights the most important developments in AI.
-
----
-
-# System Architecture
-
-```
-Data Sources
-│
-├── arXiv API (AI research papers)
-├── AI News RSS feeds
-└── GitHub API (AI repositories)
-        │
-        ▼
-Collectors Layer
-│
-├── collectors/arxiv.py
-├── collectors/news.py
-└── collectors/github_repos.py
-        │
-        ▼
-Storage Layer
-(PostgreSQL database)
-│
-├── papers
-├── news
-├── repositories
-├── repo_stats
-└── digests
-        │
-        ▼
-Trend Analysis Engine
-│
-├── ranking/repos.py
-├── ranking/papers.py
-├── ranking/tools.py
-└── ranking/trends.py
-        │
-        ▼
-Digest Generator
-│
-└── ai/digest.py
-        │
-        ▼
-Delivery System
-│
-└── Telegram Bot
+```mermaid
+flowchart LR
+  A["📡 Collectors<br/>arXiv · AI News RSS · GitHub API"] --> B["🗄️ Storage<br/>PostgreSQL + SQLAlchemy"]
+  B --> C["📈 Ranking &amp; Prediction<br/>ranking/ · prediction/ · scikit-learn"]
+  C --> D["🧠 Gemini Summarizer<br/>ai/digest.py · google-genai"]
+  D --> E["📨 Telegram Bot<br/>delivery/telegram.py"]
+  B --> F["📊 Streamlit Dashboard<br/>dashboard/app.py · Plotly"]
 ```
 
-The entire system runs automatically using **GitHub Actions**.
+Scheduled runs execute automatically via **GitHub Actions** (`.github/workflows/radar.yml`) at **08:00 AM IST** and **06:00 PM IST**.
 
 ---
 
@@ -146,6 +101,7 @@ collectors/
     arxiv.py
     news.py
     github_repos.py
+    github_trending.py
 
 ranking/
     repos.py
@@ -153,11 +109,21 @@ ranking/
     tools.py
     trends.py
 
+prediction/
+    repos.py
+    trends.py
+
 ai/
     digest.py
+    summarizer.py
+
+dashboard/
+    app.py
 
 storage/
     db.py
+    schema.sql
+    init_db.py
     ingest_arxiv.py
     ingest_news.py
     ingest_repos.py
@@ -175,30 +141,23 @@ README.md
 
 ---
 
-# Tech Stack
+## Tech Stack
 
-* **Python**
-* **PostgreSQL**
-* **GitHub Actions**
-* **Telegram Bot API**
-* **arXiv API**
-* **GitHub API**
-
-Libraries used:
-
-* requests
-* feedparser
-* psycopg2
-* python-telegram-bot
+* **Language & Package Manager:** Python 3.14, `uv`
+* **Database:** PostgreSQL, SQLAlchemy, `psycopg2-binary`
+* **AI & Analytics:** Google Gemini (`google-genai`), `scikit-learn`
+* **Dashboard:** Streamlit, Plotly
+* **Data & Delivery:** `requests`, `feedparser`, `python-telegram-bot`
+* **Automation:** GitHub Actions
 
 ---
 
-# Setup
+## Setup
 
 ### Clone Repository
 
-```
-git clone https://github.com/yourusername/ai-tech-radar.git
+```bash
+git clone https://github.com/raagul-vc/ai-tech-radar.git
 cd ai-tech-radar
 ```
 
