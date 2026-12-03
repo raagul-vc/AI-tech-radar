@@ -8,6 +8,8 @@
 
 The system analyzes this data to detect emerging trends, stores historical metrics, and automatically generates daily AI intelligence briefings via Gemini and Telegram alongside a Streamlit dashboard.
 
+> **Live Dashboard:** [**AI Tech Radar on Hugging Face Spaces**](https://huggingface.co/spaces/raagul-vc/ai-tech-radar) ([open directly](https://raagul-vc-ai-tech-radar.static.hf.space/))
+
 ---
 
 ## System Architecture
